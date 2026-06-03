@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>感兴趣课程整理</title>
+  <style>
+    :root{
+      --bg:#f6f4ef;
+      --card:#ffffff;
+      --ink:#24302b;
+      --muted:#66736d;
+      --green:#1f7a5c;
+      --green2:#e8f3ee;
+      --line:#e3e6e1;
+      --warn:#fff7df;
+      --shadow:0 10px 30px rgba(29,55,45,.10);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+      background:linear-gradient(180deg,#eef6f1 0%,var(--bg) 180px);
+      color:var(--ink);
+      line-height:1.45;
+    }
+    .wrap{max-width:860px;margin:0 auto;padding:22px 14px 46px}
+    header{
+      padding:22px 18px 18px;
+      border-radius:24px;
+      background:linear-gradient(135deg,#1e7a5b,#2f9b78);
+      color:#fff;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    header:after{
+      content:"";position:absolute;right:-35px;top:-45px;width:155px;height:155px;border-radius:999px;background:rgba(255,255,255,.14);
+    }
+    h1{font-size:24px;margin:0 0 8px;font-weight:800;letter-spacing:.3px}
+    .sub{font-size:13px;opacity:.92;margin:0;max-width:650px}
+    .tools{display:flex;gap:8px;overflow:auto;padding:16px 2px 10px;position:sticky;top:0;background:linear-gradient(180deg,#eef6f1 0%,rgba(246,244,239,.94) 100%);z-index:5}
+    .chip{
+      flex:0 0 auto;text-decoration:none;color:var(--green);background:var(--card);border:1px solid #d9e8e1;
+      padding:8px 12px;border-radius:999px;font-size:13px;font-weight:650;box-shadow:0 4px 14px rgba(29,55,45,.06)
+    }
+    .notice{background:var(--warn);border:1px solid #f0dfaa;border-radius:16px;padding:11px 13px;color:#66552a;font-size:13px;margin:8px 0 14px}
+    section{margin-top:18px;scroll-margin-top:66px}
+    .day-title{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding-left:2px}
+    .badge{background:var(--green);color:white;font-weight:800;border-radius:13px;padding:7px 11px;font-size:15px;box-shadow:0 5px 15px rgba(31,122,92,.2)}
+    .count{color:var(--muted);font-size:13px}
+    .slot{
+      background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:12px
+    }
+    .slot-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:13px 14px;background:var(--green2);border-bottom:1px solid #d9e8e1}
+    .slot-time{font-weight:800;color:#153d31;font-size:15px}
+    .slot-label{font-size:12px;color:var(--green);font-weight:750;background:#fff;border:1px solid #d9e8e1;border-radius:999px;padding:4px 8px;white-space:nowrap}
+    .course{display:grid;grid-template-columns:1fr auto;gap:10px;padding:13px 14px;border-bottom:1px solid var(--line)}
+    .course:last-child{border-bottom:0}
+    .name{font-weight:720;font-size:15px}
+    .room{align-self:start;color:var(--green);font-weight:800;background:#f2faf6;border:1px solid #dcefe7;border-radius:10px;padding:5px 8px;font-size:12px;white-space:nowrap}
+    .tag{display:inline-block;margin-left:6px;color:#8a6b22;background:#fff3c8;border-radius:999px;padding:2px 6px;font-size:11px;font-weight:700;vertical-align:1px}
+    .footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
+    @media (max-width:520px){
+      .wrap{padding:14px 10px 34px}
+      header{padding:20px 16px 17px;border-radius:22px}
+      h1{font-size:22px}
+      .tools{padding-left:0;padding-right:0}
+      .course{grid-template-columns:1fr;gap:8px}
+      .room{width:max-content}
+      .slot-head{align-items:center}
+    }
+    @media print{
+      body{background:#fff}.tools{display:none}.wrap{max-width:none}.slot,header{box-shadow:none}section{break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>感兴趣课程整理</h1>
+      <p class="sub">按「星期 + 节次时间」合并整理。每个时间段下列出你红圈标记的课程和教室，手机打开可直接看。</p>
+    </header>
+
+    <nav class="tools" aria-label="按星期跳转">
+      <a class="chip" href="#mon">周一</a>
+      <a class="chip" href="#tue">周二</a>
+      <a class="chip" href="#wed">周三</a>
+      <a class="chip" href="#thu">周四</a>
+      <a class="chip" href="#fri">周五</a>
+    </nav>
+
+    <div class="notice">照片里有少数课程名被反光或模糊挡住，我保留了「疑似」标记，建议到现场再核对一次。</div>
+
+    <section id="mon">
+      <h2 class="day-title"><span class="badge">周一</span><span class="count">2 个时间段</span></h2>
+      <div class="slot">
+        <div class="slot-head"><div class="slot-time">第3-4节 · 10:10-11:50</div><div class="slot-label">5 门</div></div>
+        <div class="course"><div class="name">古希腊哲学原著</div><div class="room">第二教学楼 2214</div></div>
+        <div class="course"><div class="name">中国考古学（四）：秦汉考古</div><div class="room">第二教学楼 2218</div></div>
+        <div class="course"><div class="name">AI+英语写作</div><div class="room">第二教学楼 2113</div></div>
+        <div class="course"><div class="name">德语会话Ⅱ</div><div class="room">逸夫楼 504</div></div>
+        <div class="course"><div class="name">西班牙语泛读Ⅰ</div><div class="room">逸夫楼 406</div></div>
+      </div>
+      <div class="slot">
+        <div class="slot-head"><div class="slot-time">第5-8节 · 14:20-18:10</div><div class="slot-label">2 门</div></div>
+        <div class="course"><div class="name">初级法语</div><div class="room">第二教学楼 2312</div></div>
+        <div class="course"><div class="name">AI+英语写作</div><div class="room">第二教学楼 2113</div></div>
+      </div>
+    </section>
+
+    <section id="tue">
+      <h2 class="day-title"><span class="badge">周二</span><span class="count">5 个时间段</span></h2>
+      <div class="slot">
+        <div class="slot-head"><div class="slot-time">第2-3节 · 08:55-10:55</div><div class="slot-label">1 门</div></div>
+        <div class="course"><div class="name">西方美学经典导读</div><div class="room">第二教学楼 2214</div></div>
+      </div>
+      <div class="slot">
+        <div class="slot-head"><div class="slot-time">第3-4节 · 10:10-11:50</div><div class="slot-label">5 门</div></div>
+        <div class="course"><div class="name">西方哲学史（下）</div><div class="room">第二教学楼 2314</div></div>
+        <div class="course"><div class="name">中国考古学（五）：魏晋宋元考古</div><div class="room">第一教学楼 1305</div></div>
+        <div class="course"><div class="name">德语基础写作Ⅲ</div><div class="room">逸夫楼 504</div></div>
+        <div class="course"><div class="name">基础西班牙语Ⅱ</div><div class="room">逸夫楼 406</div></div>
+        <div class="course"><div class="name">外国考古学：中亚考古</div><div class="room">第一教学楼 1205</div></div>
+      </div>
+      <div class="slot">
+        <div class="slot-head"><div class="slot-time">第5-6节 · 14:20-16:00</div><div class="slot-label">2 门</div></div>
+        <div class="course"><div class="name">公众考古学</div><div class="room">第一教学楼 1205</div></div>
+        <div class="course"><div class="name">第二外语（德语）Ⅰ</div><div class="room">逸夫楼 407</div></div>
+      </div>
+      <div class="slot">
+        <div class="slot-head"><div class="slot-time">第7-8节 · 16:30-18:10</div><div class="slot-label">1 门</div></div>
+        <div class="course"><div class="name">外国考古学<span class="tag">疑似</span></div><div class="room">第一教学楼 1205</div></div>
+      </div>
+    </section>
+
+    <section id="wed">
+      <h2 class="day-title"><span class="badge">周三</span><span class="count">5 个时间段</span></h2>
+      <div class="slot">
+        <div class="slot-head"><div class="slot-time">第2-4节 · 08:55-11:50</div><div class="slot-label">1 门</div></div>
+        <div class="course"><div class="name">中国考古学研究（下）</div><div class="room">第二教学楼 2218</div></div>
+      </div>
+      <div class="slot">
+        <div class="slot-head"><div class="slot-time">第3-4节 · 10:10-11:50</div><div class="slot-label">8 门</div></div>
+        <div class="course"><div class="name">古希腊哲学原著</div><div class="room">第二教学楼 2214</div></div>
+        <div class="course"><div class="name">文化人类学理论Ⅱ</div><div class="room">第一教学楼 1305</div></div>
+        <div class="course"><div class="name">外国考古学：中亚考古</div><div class="room">第一教学楼 1205</div></div>
+        <div class="course"><div class="name">冷战史<span class="tag">疑似</span></div><div class="room">逸夫楼 504</div></div>
+        <div class="course"><div class="name">人体形态学Ⅰ</div><div class="room">逸夫楼 405</div></div>
+        <div class="course"><div class="name">人体形态学<span class="tag">疑似</span></div><div class="room">逸夫楼 407</div></div>
+        <div class="course"><div class="name">人体形态学Ⅰ</div><div class="room">逸夫楼 406</div></div>
+        <div class="course"><div class="name">德语会话Ⅱ / 德语基础写作<span class="tag">疑似</span></div><div class="room">逸夫楼 504</div></div>
+      </div>
+      <div class="slot">
+        <div class="slot-head"><div class="slot-time">第5-6节 · 14:20-16:00</div><div class="slot-label">8 门</div></div>
+        <div class="course"><div class="name">考古学理论与方法</div><div class="room">第二教学楼 2214</div></div>
+        <div class="course"><div class="name">中国考古学（四）：秦汉考古</div><div class="room">第二教学楼 2218</div></div>
+        <div class="course"><div class="name">世界古代史（下）</div><div class="room">第二教学楼 2306</div></div>
+        <div class="course"><div class="name">艺术学概论Ⅱ</div><div class="room">第二教学楼 2105</div></div>
+        <div class="course"><div class="name">伦理学</div><div class="room">第一教学楼 1205</div></div>
+        <div class="course"><div class="name">基础西班牙语Ⅱ</div><div class="room">逸夫楼 405</div></div>
+        <div class="course"><div class="name">第二外语（德语）Ⅰ</div><div class="room">逸夫楼 407</div></div>
+        <div class="course"><div class="name">法国文学史Ⅰ</div><div class="room">逸夫楼 406</div></div>
+      </div>
+      <div class="slot">
+        <div class="slot-head"><div class="slot-time">第7-8节 · 16:30-18:10</div><div class="slot-label">3 门</div></div>
+        <div class="course"><div class="name">考古人类学</div><div class="room">第二教学楼 2218</div></div>
+        <div class="course"><div class="name">深空探测与星球宜居性</div><div class="room">第二教学楼 2303</div></div>
+        <div class="course"><div class="name">现代西方哲学（下）</div><div class="room">第二教学楼 2116</div></div>
+      </div>
+      <div class="slot">
+        <div class="slot-head"><div class="slot-time">第10节 · 19:55-20:40</div><div class="slot-label">1 门</div></div>
+        <div class="course"><div class="name">考古人类学</div><div class="room">第二教学楼 2218</div></div>
+      </div>
+    </section>
+
+    <section id="thu">
+      <h2 class="day-title"><span class="badge">周四</span><span class="count">3 个时间段</span></h2>
+      <div class="slot">
+        <div class="slot-head"><div class="slot-time">第2-5节 · 08:55-15:05</div><div class="slot-label">1 门</div></div>
+        <div class="course"><div class="name">初级德语</div><div class="room">第二教学楼 2303</div></div>
+      </div>
+      <div class="slot">
+        <div class="slot-head"><div class="slot-time">第3-6节 · 10:10-16:00</div><div class="slot-label">1 门</div></div>
+        <div class="course"><div class="name">人工智能导论（人文社科）</div><div class="room">第二教学楼 2106</div></div>
+      </div>
+      <div class="slot">
+        <div class="slot-head"><div class="slot-time">第7-8节 · 16:30-18:10</div><div class="slot-label">3 门</div></div>
+        <div class="course"><div class="name">德语国文学与艺术</div><div class="room">第二教学楼 2214</div></div>
+        <div class="course"><div class="name">西方哲学史（下）</div><div class="room">第二教学楼 2104</div></div>
+        <div class="course"><div class="name">基础法语Ⅳ</div><div class="room">逸夫楼 405</div></div>
+      </div>
+    </section>
+
+    <section id="fri">
+      <h2 class="day-title"><span class="badge">周五</span><span class="count">2 个时间段</span></h2>
+      <div class="slot">
+        <div class="slot-head"><div class="slot-time">第3-4节 · 10:10-11:50</div><div class="slot-label">1 门</div></div>
+        <div class="course"><div class="name">伦理学</div><div class="room">第二教学楼 2104</div></div>
+      </div>
+      <div class="slot">
+        <div class="slot-head"><div class="slot-time">第5-6节 · 14:20-16:00</div><div class="slot-label">2 门</div></div>
+        <div class="course"><div class="name">古典社会理论</div><div class="room">第二教学楼 2314</div></div>
+        <div class="course"><div class="name">基础西班牙语Ⅱ</div><div class="room">逸夫楼 405</div></div>
+      </div>
+    </section>
+
+    <div class="footer">整理自你拍摄并红圈标记的课程表｜建议到课前再用教务系统/教室屏幕核对一次</div>
+  </div>
+</body>
+</html>
